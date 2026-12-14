@@ -15,6 +15,7 @@ Flutter 3.50.3 (stable)
 5. `flutter run`
 
 ## Ekran Görüntüleri
-| Ana Sayfa | Detay | Sepet | Boş Sepet |
-|---|---|---|---|
-| ![](screenshots/home.png) | ![](screenshots/detail.png) | ![](screenshots/cart.png) | ![](screenshots/empty_cart.png) |
+
+| Ana Sayfa | Arama | Detay | Sepet | Boş Sepet |
+|:---------:|:-----:|:-----:|:-----:|:---------:|
+| <img src="screenshots/home.png" width="160"> | <img src="screenshots/search.png" width="160"> | <img src="screenshots/detail.png" width="160"> | <img src="screenshots/cart.png" width="160"> | <img src="screenshots/empty_cart.png" width="160"> |
