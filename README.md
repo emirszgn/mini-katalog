@@ -1,17 +1,20 @@
-# mini_katalog
+# Mini Katalog Uygulaması
 
-A new Flutter project.
+Flutter ile geliştirilmiş basit bir ürün katalog uygulaması. Ürün listesi,
+arama, ürün detayı ve sepet simülasyonu içerir. Ürün verileri ve görseller
+eğitim amaçlı wantapi.com adresinden alınmıştır.
 
-## Getting Started
+## Flutter Sürümü
+Flutter 3.50.3 (stable)
 
-This project is a starting point for a Flutter application.
+## Çalıştırma Adımları
+1. Flutter SDK ve Android Studio'yu kurun.
+2. Depoyu klonlayın ve klasöre girin.
+3. Bir Android emülatörü başlatın.
+4. `flutter pub get`
+5. `flutter run`
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Ekran Görüntüleri
+| Ana Sayfa | Detay | Sepet | Boş Sepet |
+|---|---|---|---|
+| ![](screenshots/home.png) | ![](screenshots/detail.png) | ![](screenshots/cart.png) | ![](screenshots/empty_cart.png) |

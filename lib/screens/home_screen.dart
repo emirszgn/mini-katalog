@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/product_repository.dart';
 import '../models/product.dart';
 import '../widgets/product_card.dart';
+import '../state/cart.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,7 +18,22 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Discover')),
+      appBar: AppBar(
+        title: const Text('Discover'),
+        actions: [
+          ValueListenableBuilder<List<Product>>(
+            valueListenable: cart,
+            builder: (context, items, _) => IconButton(
+              onPressed: () => Navigator.pushNamed(context, '/cart'),
+              icon: Badge(
+                isLabelVisible: items.isNotEmpty,
+                label: Text('${items.length}'),
+                child: const Icon(Icons.shopping_bag_outlined),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: FutureBuilder<List<Product>>(
         future: _products,
         builder: (context, snapshot) {
@@ -40,7 +56,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   decoration: const InputDecoration(
                     hintText: 'Search products',
                     prefixIcon: Icon(Icons.search),
-                    border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -63,8 +78,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisSpacing: 8,
                             mainAxisSpacing: 8,
                           ),
-                          itemBuilder: (context, index) =>
-                              ProductCard(product: products[index]),
+                                                    itemBuilder: (context, index) => GestureDetector(
+                            onTap: () => Navigator.pushNamed(
+                              context,
+                              '/detail',
+                              arguments: products[index],
+                            ),
+                            child: ProductCard(product: products[index]),
+                          ),
                         ),
                 ),
               ],

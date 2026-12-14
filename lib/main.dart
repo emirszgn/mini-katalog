@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'screens/cart_screen.dart';
+import 'screens/detail_screen.dart';
 import 'screens/home_screen.dart';
 
 void main() {
@@ -14,7 +16,12 @@ class MiniKatalogApp extends StatelessWidget {
       title: 'Mini Katalog',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.blue),
-      home: const HomeScreen(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const HomeScreen(),
+        '/detail': (context) => const DetailScreen(),
+        '/cart': (context) => const CartScreen(),
+      },
     );
   }
 }
